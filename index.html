@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise For My Love ❤️</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           GLOBAL STYLES & RESET
+        ========================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a0011 0%, #3d001e 50%, #1a0011 100%);
+            color: #ffffff;
+            overflow: hidden; 
+            height: 100vh;
+            width: 100vw;
+            position: relative;
+        }
+
+        /* Particle Containers */
+        #particles-container, #confetti-container, #petals-container, #scatter-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        #scatter-container { z-index: 4; }
+
+        /* Music Button */
+        #music-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        #music-btn:hover { background: rgba(255, 255, 255, 0.2); transform: scale(1.05); }
+
+        /* Navigation Buttons */
+        #nav-container {
+            position: fixed;
+            bottom: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 5vw;
+            z-index: 100;
+            pointer-events: none; /* Lets you click through the empty space */
+        }
+        
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            pointer-events: auto; /* Makes the buttons clickable */
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        /* Blooming Rose Click Effect */
+        .click-rose {
+            position: absolute;
+            pointer-events: none;
+            font-size: 3rem;
+            transform: translate(-50%, -50%) scale(0);
+            z-index: 9999;
+            animation: bloomFade 1.5s forwards ease-out;
+            filter: drop-shadow(0 0 10px rgba(255, 0, 100, 0.5));
+        }
+
+        @keyframes bloomFade {
+            0% { transform: translate(-50%, -50%) scale(0) rotate(-30deg); opacity: 0; }
+            30% { transform: translate(-50%, -50%) scale(1.3) rotate(10deg); opacity: 1; }
+            60% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 0; }
+        }
+
+        /* Pages Setup */
+        .page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1s ease-in-out, visibility 1s;
+            z-index: 10;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .page.active { opacity: 1; visibility: visible; }
+
+        /* Typography & Glows */
+        h1, h2 { font-weight: 300; text-shadow: 0 0 10px rgba(255, 77, 166, 0.5); margin-bottom: 20px; }
+        .glowing-text {
+            color: #ffb3d9;
+            text-shadow: 0 0 10px #ff66b3, 0 0 20px #ff66b3, 0 0 30px #e60073;
+            animation: pulseText 2s infinite alternate;
+        }
+        @keyframes pulseText {
+            0% { text-shadow: 0 0 10px #ff66b3, 0 0 20px #ff66b3; }
+            100% { text-shadow: 0 0 20px #ff66b3, 0 0 30px #e60073, 0 0 40px #e60073; }
+        }
+
+        /* Buttons */
+        .heart-btn {
+            background: linear-gradient(45deg, #ff1a66, #ff4d94);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 26, 102, 0.4);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-top: 30px;
+        }
+        .heart-btn:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 15px 25px rgba(255, 26, 102, 0.6); }
+
+        /* PAGE 1: SURPRISE PAGE */
+        #page1 h1 { font-size: 3rem; font-family: 'Dancing Script', cursive; }
+
+        /* PAGE 2: LOVE STORY PAGE */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 900px;
+            width: 95%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .card-text-section { flex: 1; text-align: left; }
+        .photo-frame {
+            width: 350px; height: 450px; border-radius: 20px;
+            border: 4px solid #ff99cc; box-shadow: 0 0 20px #ff66b3;
+            overflow: hidden; animation: floatPhoto 4s ease-in-out infinite; flex-shrink: 0;
+        }
+        .photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+        @keyframes floatPhoto { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        .names {
+            font-family: 'Dancing Script', cursive; font-size: 3.5rem; color: #ffccd4;
+            margin-bottom: 20px; font-weight: bold; text-shadow: 0 0 15px rgba(255, 102, 179, 0.8);
+        }
+
+        #typing-text {
+            font-family: 'Caveat', cursive; font-size: 1.8rem; line-height: 1.5; color: #fff0f5;
+            min-height: 250px; border-left: 3px solid #ff4d94; padding-left: 20px;
+        }
+
+        /* PAGE 3: SINGLE LARGE TULIP PAGE */
+        #page3 { justify-content: flex-start; padding-top: 5vh; }
+        #page3 h1 { font-size: 2.5rem; font-family: 'Dancing Script', cursive; z-index: 20; margin-bottom: 10px; }
+
+        #single-tulip-container {
+            position: absolute; bottom: -50px; left: 50%; transform: translateX(-50%);
+            width: 450px; height: 75vh; display: flex; justify-content: center; align-items: flex-end;
+            z-index: 5; pointer-events: none;
+        }
+
+        .large-tulip { width: 100%; height: 100%; transform-origin: bottom center; filter: drop-shadow(0px 10px 20px rgba(0,0,0,0.5)); }
+
+        .stem-path { stroke-dasharray: 1200; stroke-dashoffset: 1200; }
+        .leaf, .flower-head path { opacity: 0; transform: scale(0); }
+        .leaf-left { transform-origin: 70% 80%; } .leaf-right { transform-origin: 30% 90%; }
+        .petal-back { transform-origin: 50% 80%; } .petal-left { transform-origin: 80% 90%; }
+        .petal-right { transform-origin: 20% 90%; } .petal-front { transform-origin: 50% 90%; }
+
+        .grow-active .stem-path { animation: drawStem 3.5s ease-in-out forwards; }
+        .grow-active .leaf { animation: popElement 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        .grow-active .leaf-left { animation-delay: 1.5s; } .grow-active .leaf-right { animation-delay: 2.2s; }
+        .grow-active .petal-back { animation: popElement 2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; animation-delay: 3.5s; }
+        .grow-active .petal-left { animation: popElement 2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; animation-delay: 3.8s; }
+        .grow-active .petal-right { animation: popElement 2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; animation-delay: 4.1s; }
+        .grow-active .petal-front { animation: popElement 2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; animation-delay: 4.5s; }
+        .grow-active .large-tulip { animation: gentleSway 7s ease-in-out infinite alternate; animation-delay: 6s; }
+
+        @keyframes drawStem { 0% { stroke-dashoffset: 1200; } 100% { stroke-dashoffset: 0; } }
+        @keyframes popElement { 0% { opacity: 0; transform: scale(0); } 100% { opacity: 1; transform: scale(1); } }
+        @keyframes gentleSway { 0% { transform: rotate(-3deg); } 100% { transform: rotate(3deg); } }
+
+        .scatter-flower {
+            position: absolute; bottom: -20px; opacity: 0; transform: scale(0);
+            transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275); font-size: 2rem; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.5));
+        }
+        .scatter-flower.show { opacity: 1; transform: scale(1) rotate(var(--rot)); }
+
+        @media (max-width: 850px) {
+            #page1 h1 { font-size: 2.2rem; } #page3 h1 { font-size: 1.8rem; }
+            .glass-card { flex-direction: column; padding: 25px; max-height: 90vh; overflow-y: auto; gap: 20px; }
+            .photo-frame { width: 100%; max-width: 300px; height: 350px; margin: 0 auto; }
+            .names { font-size: 2.5rem; text-align: center; } .card-text-section { text-align: center; }
+            #typing-text { font-size: 1.4rem; padding-left: 0; border-left: none; min-height: 200px; }
+            #single-tulip-container { width: 300px; height: 65vh; bottom: -30px; }
+        }
+
+        .heart, .sparkle, .petal { position: absolute; animation: floatUp linear infinite; opacity: 0.7; }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; } 90% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="i-cant-help-falling-in-love-with-you-128-ytshorts.savetube.me.mp3" type="audio/mpeg">
+    </audio>
+    <button id="music-btn">🎵 Play Music</button>
+
+    <div id="particles-container"></div>
+    <div id="confetti-container"></div>
+    <div id="petals-container"></div>
+    <div id="scatter-container"></div>
+
+    <div id="nav-container">
+        <button id="btn-prev" class="nav-btn" style="display: none;">⬅️ Prev</button>
+        <button id="btn-next" class="nav-btn">Next ➡️</button>
+    </div>
+
+    <section id="page1" class="page active">
+        <h1 class="glowing-text">I Have A Special Surprise For You ❤️</h1>
+    </section>
+
+    <section id="page2" class="page">
+        <div class="glass-card">
+            
+            <div class="card-text-section">
+                <div class="names">❤️ Thadoi(Thawai) ❤️</div>
+                <div id="typing-text"></div>
+            </div>
+
+            <div class="photo-frame">
+                <img src="uuu.jpg" alt="Her">
+            </div>
+
+        </div>
+    </section>
+
+    <section id="page3" class="page">
+        <h1 class="glowing-text">A Special Flower For The Most Beautiful Girl 🌷❤️</h1>
+        
+        <div id="single-tulip-container">
+            <svg class="large-tulip" viewBox="0 0 300 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="stemGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#1b5e20" /> <stop offset="50%" stop-color="#4caf50" /> <stop offset="100%" stop-color="#2e7d32" />
+                    </linearGradient>
+                    <linearGradient id="leafGradLeft" x1="100%" y1="100%" x2="0%" y2="0%">
+                        <stop offset="0%" stop-color="#1b5e20" /> <stop offset="100%" stop-color="#66bb6a" />
+                    </linearGradient>
+                    <linearGradient id="leafGradRight" x1="0%" y1="100%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#1b5e20" /> <stop offset="100%" stop-color="#4caf50" />
+                    </linearGradient>
+                    <linearGradient id="petalBackGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+                        <stop offset="0%" stop-color="#880033" /> <stop offset="100%" stop-color="#ff1a75" />
+                    </linearGradient>
+                    <linearGradient id="petalSideGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+                        <stop offset="0%" stop-color="#b30047" /> <stop offset="100%" stop-color="#ff4d94" />
+                    </linearGradient>
+                    <linearGradient id="petalFrontGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+                        <stop offset="0%" stop-color="#cc0052" /> <stop offset="70%" stop-color="#ff66a3" /> <stop offset="100%" stop-color="#ff99c2" />
+                    </linearGradient>
+                </defs>
+                <path class="stem-path" d="M150 600 Q 180 400 150 180" stroke="url(#stemGrad)" stroke-width="12" stroke-linecap="round" fill="none"/>
+                <path class="leaf leaf-left" d="M155 450 C 100 420 30 350 20 220 C 60 280 120 380 148 410 Z" fill="url(#leafGradLeft)"/>
+                <path class="leaf leaf-right" d="M145 500 C 200 480 270 400 280 260 C 240 330 180 440 152 470 Z" fill="url(#leafGradRight)"/>
+                <g class="flower-head">
+                    <path class="petal-back" d="M150 190 C 110 160 120 80 150 40 C 180 80 190 160 150 190 Z" fill="url(#petalBackGrad)"/>
+                    <path class="petal-left" d="M150 190 C 90 180 50 110 70 50 C 100 80 130 150 150 190 Z" fill="url(#petalSideGrad)"/>
+                    <path class="petal-right" d="M150 190 C 210 180 250 110 230 50 C 200 80 170 150 150 190 Z" fill="url(#petalSideGrad)"/>
+                    <path class="petal-front" d="M150 195 C 100 170 110 90 150 60 C 190 90 200 170 150 195 Z" fill="url(#petalFrontGrad)"/>
+                </g>
+            </svg>
+        </div>
+    </section>
+
+    <script>
+        /* =========================================
+           STATE & NAVIGATION
+        ========================================= */
+        const pages = {
+            1: document.getElementById('page1'),
+            2: document.getElementById('page2'),
+            3: document.getElementById('page3')
+        };
+        
+        let currentPage = 1;
+        const totalPages = 3;
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+
+        function updateNavButtons() {
+            btnPrev.style.display = currentPage > 1 ? 'block' : 'none';
+            btnNext.style.display = currentPage < totalPages ? 'block' : 'none';
+        }
+
+        function switchPage(from, to) {
+            pages[from].classList.remove('active');
+            currentPage = to;
+            updateNavButtons();
+            
+            setTimeout(() => {
+                pages[to].classList.add('active');
+                if (to === 2) startTyping();
+                if (to === 3) startPage3Effects();
+            }, 1000); 
+        }
+
+        btnPrev.addEventListener('click', () => {
+            if (currentPage > 1) switchPage(currentPage, currentPage - 1);
+        });
+
+        btnNext.addEventListener('click', () => {
+            if (currentPage === 1) {
+                const audio = document.getElementById('bg-music');
+                if (audio.paused) {
+                    audio.play();
+                    document.getElementById('music-btn').innerText = "⏸️ Pause Music";
+                }
+            }
+            if (currentPage < totalPages) switchPage(currentPage, currentPage + 1);
+        });
+
+        /* =========================================
+           CLICK EFFECT: BLOOMING ROSES
+        ========================================= */
+        document.addEventListener('click', function(e) {
+            // Prevent roses from spawning when clicking buttons
+            if(e.target.tagName === 'BUTTON' || e.target.classList.contains('nav-btn')) return;
+
+            const rose = document.createElement('div');
+            rose.className = 'click-rose';
+            rose.innerText = '🌹'; // You can change this emoji to 🌺 or 💖
+            
+            rose.style.left = e.pageX + 'px';
+            rose.style.top = e.pageY + 'px';
+            
+            document.body.appendChild(rose);
+
+            // Remove the rose after the animation finishes
+            setTimeout(() => {
+                rose.remove();
+            }, 1500);
+        });
+
+        /* =========================================
+           MUSIC CONTROLS
+        ========================================= */
+        const musicBtn = document.getElementById('music-btn');
+        const bgMusic = document.getElementById('bg-music');
+        
+        musicBtn.addEventListener('click', () => {
+            if (bgMusic.paused) {
+                bgMusic.play();
+                musicBtn.innerText = "⏸️ Pause Music";
+            } else {
+                bgMusic.pause();
+                musicBtn.innerText = "🎵 Play Music";
+            }
+        });
+
+        /* =========================================
+           PAGE 2: TYPING EFFECT
+        ========================================= */
+        const letterText = `My love,
+This little surprise is only a small reminder of how much you mean to me.
+Every little fights makes me love u more .
+Every raindrops tells me how much I love you.
+I love you forever ❤️`;
+
+        let i = 0;
+        function startTyping() {
+            const container = document.getElementById('typing-text');
+            container.innerHTML = "";
+            i = 0;
+            
+            function typeWriter() {
+                if (i < letterText.length) {
+                    if (letterText.charAt(i) === '\n') {
+                        container.innerHTML += '<br>';
+                    } else {
+                        container.innerHTML += letterText.charAt(i);
+                    }
+                    i++;
+                    setTimeout(typeWriter, 50); 
+                }
+            }
+            setTimeout(typeWriter, 1000);
+        }
+
+        /* =========================================
+           PAGE 3: TULIP GROWTH & SCATTER
+        ========================================= */
+        function startPage3Effects() {
+            createConfetti();
+            startFallingPetals();
+            
+            const tulipContainer = document.getElementById('single-tulip-container');
+            setTimeout(() => {
+                tulipContainer.classList.add('grow-active');
+            }, 500);
+
+            setTimeout(() => {
+                createScatterFlowers();
+            }, 4500); 
+        }
+
+        function createScatterFlowers() {
+            const container = document.getElementById('scatter-container');
+            const flowerTypes = ['🌷', '🌸', '🌺', '🌹', '✨'];
+            
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const flower = document.createElement('div');
+                    flower.className = 'scatter-flower';
+                    flower.innerText = flowerTypes[Math.floor(Math.random() * flowerTypes.length)];
+                    
+                    flower.style.left = `${Math.random() * 100}vw`;
+                    flower.style.bottom = `${Math.random() * 15}vh`;
+                    flower.style.fontSize = `${Math.random() * 1.5 + 1}rem`;
+                    flower.style.setProperty('--rot', `${(Math.random() - 0.5) * 60}deg`);
+                    
+                    container.appendChild(flower);
+                    setTimeout(() => flower.classList.add('show'), 50);
+                }, i * 150); 
+            }
+        }
+
+        /* =========================================
+           BACKGROUND PARTICLES
+        ========================================= */
+        const particlesContainer = document.getElementById('particles-container');
+        
+        function createParticle() {
+            const emojis = ['❤️', '✨', '💖', '✨', '💕'];
+            const el = document.createElement('div');
+            el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            el.className = 'heart';
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.fontSize = (Math.random() * 15 + 10) + 'px';
+            el.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            
+            particlesContainer.appendChild(el);
+            setTimeout(() => el.remove(), 10000); 
+        }
+        setInterval(createParticle, 400);
+
+        function startFallingPetals() {
+            const petalsContainer = document.getElementById('petals-container');
+            setInterval(() => {
+                const el = document.createElement('div');
+                el.innerText = '🌸';
+                el.className = 'petal';
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.fontSize = (Math.random() * 10 + 10) + 'px';
+                el.style.animation = `fallDown ${Math.random() * 5 + 5}s linear forwards`;
+                
+                petalsContainer.appendChild(el);
+                setTimeout(() => el.remove(), 10000);
+            }, 300);
+        }
+
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes fallDown {
+                0% { transform: translateY(-10vh) rotate(0deg); opacity: 0.8; }
+                100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        /* =========================================
+           CONFETTI EFFECT
+        ========================================= */
+        function createConfetti() {
+            const container = document.getElementById('confetti-container');
+            const colors = ['#ff3366', '#ffffff', '#ff99cc', '#cc00ff'];
+            
+            for (let i = 0; i < 100; i++) {
+                const conf = document.createElement('div');
+                conf.style.position = 'absolute';
+                conf.style.width = '8px';
+                conf.style.height = '8px';
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.left = '50vw';
+                conf.style.top = '50vh';
+                conf.style.opacity = '1';
+                
+                const tx = (Math.random() - 0.5) * 100 + 'vw';
+                const ty = (Math.random() - 0.5) * 100 + 'vh';
+                
+                conf.animate([
+                    { transform: 'translate(0, 0) rotate(0deg)', opacity: 1 },
+                    { transform: `translate(${tx}, ${ty}) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 2000 + 1000,
+                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+                    fill: 'forwards'
+                });
+                
+                container.appendChild(conf);
+                setTimeout(() => conf.remove(), 3000);
+            }
+        }
+    </script>
+</body>
+</html>
